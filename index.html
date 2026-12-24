@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dafne Loreley | Mis XV Años</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--palo:#d9a7a9;--claro:#f9eded;--rosa:#efd3d5;--vino:#6b1e33;--hondo:#451021;--plata:#c9ccd3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;background:var(--claro);color:var(--hondo);text-align:center;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,.script{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
+h2{font-size:3rem;color:var(--vino);margin-bottom:18px}
+section{padding:64px 22px;position:relative}
+.alt{background:linear-gradient(#fff,var(--rosa),#fff)}
+.dark{background:radial-gradient(circle at 50% 30%,var(--vino),var(--hondo));color:#fff}
+.dark h2{color:var(--rosa)}
+/* Sobre */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;background:radial-gradient(circle,#8d3450,var(--hondo) 75%);color:var(--rosa);transition:opacity 1s}
+#env{position:relative;width:min(88vw,360px);aspect-ratio:3/2;border:0;background:var(--vino);cursor:pointer;perspective:900px;box-shadow:0 30px 60px #0008;font:inherit;animation:flota 4s ease-in-out infinite}
+#env span{position:absolute;display:block}
+.carta{left:7%;right:7%;top:8%;height:84%;background:#fffaf8;border:1px solid var(--plata);outline:3px double var(--plata);outline-offset:-9px;color:var(--vino);padding-top:8%;z-index:1;transition:transform 1.1s .7s}
+.carta b{display:block;font:400 2.3rem 'Pinyon Script',cursive}
+.bolsa{inset:0;z-index:2;background:linear-gradient(#e8c3c5,var(--palo));clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);filter:brightness(.97)}
+.pliegue{inset:0;z-index:3;background:linear-gradient(0deg,#e9c6c8,#dcaeb1);clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.tapa{left:0;top:0;width:100%;height:62%;z-index:4;background:linear-gradient(#f3dcdd,#d29a9e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s}
+.sello{left:calc(50% - 36px);top:calc(62% - 40px);width:72px;height:72px;z-index:5;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#a23b58,var(--hondo));box-shadow:0 4px 10px #0006,inset 0 0 0 6px #ffffff18;color:var(--plata);font:400 2.6rem/70px 'Pinyon Script',cursive;transition:.4s}
+.open .tapa{transform:rotateX(180deg);z-index:0}
+.open .sello{opacity:0;transform:scale(1.7)}
+.open .carta{transform:translateY(-55%)}
+.open{animation:none!important}
+@keyframes flota{50%{transform:translateY(-10px)}}
+/* Hero */
+.hero{height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:50px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#451021e6)}
+.hero div{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px #0008}
+h1{font-size:clamp(3.6rem,17vw,7rem);background:linear-gradient(100deg,#fff 35%,var(--palo),#fff 65%) 0/250%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:brillo 5s linear infinite;padding:0 .15em}
+@keyframes zoom{from{transform:scale(1.18)}}
+@keyframes brillo{to{background-position:-250% 0}}
+/* Contador y calendario */
+.cuenta{display:flex;justify-content:center;gap:10px}
+.cuenta div{width:76px;padding:16px 0 10px;border:1px solid var(--plata);border-radius:40px 40px 8px 8px;background:#fff;box-shadow:0 0 0 4px #ffffff80}
+.cuenta b{display:block;font-size:2rem;color:var(--vino)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:340px;margin:0 auto 26px;gap:5px;line-height:36px}
+.cal small{font-weight:600;color:var(--vino)}
+.cal .dia{background:var(--vino);color:#fff;border-radius:50%;box-shadow:0 0 0 4px var(--palo);animation:late 1.6s infinite}
+@keyframes late{50%{box-shadow:0 0 0 8px #d9a7a955}}
+.btn{display:inline-block;margin:6px;padding:13px 28px;border-radius:40px;border:1px solid var(--vino);background:var(--vino);color:#fff;font:600 1rem 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+.btn.claro{background:transparent;color:var(--vino)}
+.lugar{max-width:520px;margin:0 auto;background:#fff;color:var(--hondo);padding:30px 18px;border-radius:200px 200px 14px 14px;outline:1px solid var(--plata);outline-offset:7px}
+.lugar h2{margin-top:35px}
+iframe{width:100%;height:250px;border:0;margin:16px 0 8px;border-radius:10px}
+.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:10px 11vw 20px;scrollbar-width:none}
+.galeria img{flex:0 0 min(78vw,300px);height:410px;object-fit:cover;scroll-snap-align:center;border-radius:150px 150px 12px 12px;border:5px solid #fff;outline:1px solid var(--plata)}
+input,select{display:block;width:100%;max-width:360px;margin:0 auto 12px;padding:14px;border:1px solid var(--palo);border-radius:12px;font:inherit;background:#fff;color:var(--hondo)}
+textarea{display:block;width:100%;max-width:360px;margin:0 auto 12px;padding:14px;border:1px solid var(--palo);border-radius:12px;font:inherit}
+/* Animaciones de entrada y destellos */
+.ver{opacity:0;transform:translateY(45px) scale(.96);transition:1s cubic-bezier(.2,.8,.3,1)}
+.ver.izq{transform:translateX(-60px)}.ver.der{transform:translateX(60px)}
+.ver.on{opacity:1;transform:none}
+.chispa{position:fixed;z-index:60;pointer-events:none;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);animation:destello 2.8s forwards}
+@keyframes destello{from{opacity:0;transform:scale(0)}40%{opacity:1}to{opacity:0;transform:translateY(60px) rotate(180deg)}}
+#musica{position:fixed;right:18px;bottom:18px;z-index:40;display:none}
+.petalo{position:fixed;top:-20px;width:13px;height:17px;z-index:39;pointer-events:none;border-radius:80% 0 80% 50%;background:linear-gradient(135deg,#f6d5da,#c9808f);opacity:.75;animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+h2{text-shadow:0 0 14px #d9a7a9aa;animation:resplandor 2.4s ease-in-out infinite alternate}
+@keyframes resplandor{to{text-shadow:0 0 4px #fff,0 0 24px #e8b4bc}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff90,transparent);animation:destellar 3s infinite}
+@keyframes destellar{55%,100%{left:140%}}
+#musica{position:fixed}
+.cuenta div{animation:flota 3.5s ease-in-out infinite}
+.cuenta div:nth-child(even){animation-delay:-1.7s}
+.sello{animation:late 1.8s infinite}
+.galeria img{transition:transform .4s,box-shadow .4s}
+.galeria img:hover,.galeria img:active{transform:translateY(-8px);box-shadow:0 0 24px var(--palo)}
+.lugar{box-shadow:0 0 30px #d9a7a977}
+@media(prefers-reduced-motion:reduce){.chispa,.petalo{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lock">
+<audio id="audio" src="assets/song.mp3" loop preload="auto"></audio>
+
+<div id="intro">
+  <p class="script" style="font-size:2.6rem">Un cuento está por comenzar</p>
+  <button id="env" onclick="abrir()" aria-label="Abrir invitación">
+    <span class="carta">Mis XV Años<b>Dafne Loreley</b></span>
+    <span class="bolsa"></span><span class="pliegue"></span><span class="tapa"></span><span class="sello">D</span>
+  </button>
+  <p>Toca el sobre para abrirlo</p>
+</div>
+<button id="musica" class="btn" onclick="musica()">Pausar música</button>
+
+<main>
+<section class="hero"><img src="assets/1.jpg" alt="Dafne Loreley">
+  <div><p class="script" style="font-size:2.4rem">Mis XV Años</p><h1>Dafne Loreley</h1><p>Sábado 30 de enero de 2027</p></div>
+</section>
+
+<section class="alt"><div class="ver">
+  <p style="font-size:1.45rem"><em>“Mi cuento de hadas comienza esta noche.<br>¡Gracias por ser parte de mi historia!”</em></p>
+  <p style="margin-top:34px">Con la bendición de mi madre</p>
+  <p class="script" style="font-size:2.5rem;color:var(--vino)">Brenda Patricia Martínez Frausto</p>
+</div></section>
+
+<section class="dark"><h2 class="ver">Faltan</h2>
+  <div class="cuenta ver" style="color:var(--hondo)">
+    <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="s">0</b>seg</div>
+  </div>
+</section>
+
+<section><div class="ver"><h2>Enero 2027</h2>
+  <div class="cal" id="cal"><small>Do</small><small>Lu</small><small>Ma</small><small>Mi</small><small>Ju</small><small>Vi</small><small>Sá</small></div>
+  <a class="btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV%20de%20Dafne%20Loreley&dates=20270131T010000Z/20270131T080000Z&location=Parroquia%20San%20Juan%20Pablo%20II%2C%20Torre%C3%B3n&details=Recepci%C3%B3n%208%3A30%20PM%20en%20Hacienda%20El%20Consuelo">Guardar en mi calendario</a>
+</div></section>
+
+<section class="alt">
+  <div class="lugar ver izq">
+    <h2>Ceremonia religiosa</h2><p><b>7:00 p.m.</b><br>Parroquia San Juan Pablo II<br>Torreón, Coahuila</p>
+    <iframe loading="lazy" title="Mapa de la parroquia" src="https://www.google.com/maps?q=Parroquia+de+San+Juan+Pablo+II,+Joyas+del+Oriente,+27087+Torreon,+Coahuila&output=embed"></iframe>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/rbg66KxMwV2w5LiXA">Abrir en Google Maps</a>
+  </div>
+  <div class="lugar ver der" style="margin-top:44px">
+    <h2>Recepción</h2><p><b>8:30 p.m.</b><br>Salón Hacienda El Consuelo<br>Calz. de los Arquitectos 777, Torreón</p>
+    <iframe loading="lazy" title="Mapa del salón" src="https://www.google.com/maps?q=Hacienda+El+Consuelo,+Calzada+de+los+Arquitectos+777,+27276+Torreon,+Coahuila&output=embed"></iframe>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/cykU1poxFVoPByzx9">Abrir en Google Maps</a>
+  </div>
+</section>
+
+<section style="padding-inline:0"><h2 class="ver">Mis momentos</h2>
+  <div class="galeria ver" id="galeria"></div><p>Desliza para ver más</p>
+</section>
+
+<section class="dark"><div class="ver"><h2>Código de vestimenta</h2>
+  <p style="font-size:1.6rem">Formal</p>
+  <p>El rosa es el color de la quinceañera;<br>te pedimos no vestir de rosa ni tonos similares.</p>
+</div></section>
+
+<section class="alt"><div class="ver"><h2>Regalos</h2><p>✉️ Lluvia de sobres<br>o un regalo a tu elección</p></div></section>
+
+<section><div class="ver"><h2>Confirma tu asistencia</h2>
+  <input id="nombre" placeholder="Nombre completo" aria-label="Nombre completo">
+  <select id="asiste" aria-label="Asistencia"><option value="Sí asistiré">Sí, asistiré</option><option value="No podré asistir">No podré asistir</option></select>
+  <button class="btn" onclick="confirmar()">Enviar por WhatsApp</button>
+</div></section>
+
+<section class="alt" id="muro"><div class="ver"><h2>Muro de deseos</h2>
+  <textarea id="msj" rows="4" placeholder="Escribe un mensaje para Dafne"></textarea>
+  <input id="autor" placeholder="Tu nombre">
+  <button class="btn claro" onclick="deseo()">Enviar deseo por WhatsApp</button></div>
+</section>
+<footer class="dark" style="padding:28px">Te espero. Dafne Loreley<br><small>Invytia</small></footer>
+</main>
+
+<script>
+// Pega aquí el Apps Script NUEVO de Dafne (no reutilizar el de otra clienta)
+const URL_SCRIPT='';
+const $=id=>document.getElementById(id);
+
+for(let i=0;i<5;i++)$('cal').append(document.createElement('span'));
+for(let i=1;i<=31;i++){const e=document.createElement('span');e.textContent=i;if(i===30)e.className='dia';$('cal').append(e)}
+for(let i=2;i<=10;i++)$('galeria').insertAdjacentHTML('beforeend',`<img src="assets/${i}.jpg" alt="Dafne, foto ${i}" loading="lazy">`);
+
+function chispa(x=Math.random()*innerWidth,y=Math.random()*innerHeight){
+  const c=document.createElement('i'),t=8+Math.random()*20,color=['#fff','#e8b4bc','#d5d8e0','#f6d5da'][Math.random()*4|0];
+  c.className='chispa';c.style.cssText=`left:${x}px;top:${y}px;width:${t}px;height:${t}px;background:${color}`;
+  document.body.append(c);setTimeout(()=>c.remove(),2800);
+}
+setInterval(()=>{chispa();chispa()},380);
+function petalo(){
+  const p=document.createElement('i');p.className='petalo';
+  p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${6+Math.random()*5}s;--x:${Math.random()*160-80}px`;
+  document.body.append(p);setTimeout(()=>p.remove(),11000);
+}
+setInterval(petalo,900);
+addEventListener('pointerdown',e=>{for(let i=0;i<9;i++)chispa(e.clientX+Math.random()*60-30,e.clientY+Math.random()*60-30)});
+
+let abierto=false;
+function abrir(){
+  if(abierto)return;abierto=true;
+  $('env').classList.add('open');
+  $('audio').play().catch(()=>$('musica').textContent='Tocar música');
+  $('musica').style.display='block';
+  for(let i=0;i<80;i++)setTimeout(chispa,i*28);
+  setTimeout(()=>{$('intro').style.opacity=0},2400);
+  setTimeout(()=>{
+    $('intro').remove();document.body.classList.remove('lock');
+    const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.1});
+    document.querySelectorAll('.ver').forEach(e=>o.observe(e));
+  },3400);
+}
+function musica(){
+  const a=$('audio');
+  if(a.paused){a.play();$('musica').textContent='Pausar música'}else{a.pause();$('musica').textContent='Tocar música'}
+}
+
+const meta=new Date('2027-01-30T19:00:00-06:00');
+function cuenta(){
+  const t=Math.max(0,meta-Date.now())/1000;
+  $('d').textContent=Math.floor(t/86400);$('h').textContent=Math.floor(t/3600%24);
+  $('m').textContent=Math.floor(t/60%60);$('s').textContent=Math.floor(t%60);
+}
+cuenta();setInterval(cuenta,1000);
+
+const enviar=d=>fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify(d)});
+function confirmar(){
+  const nombre=$('nombre').value.trim(),asistencia=$('asiste').value;
+  if(!nombre){$('nombre').placeholder='Escribe tu nombre para confirmar';$('nombre').focus();return}
+  if(URL_SCRIPT)enviar({tipo:'confirmacion',nombre,asistencia}).catch(()=>{});
+  location.href='https://wa.me/524921342031?text='+encodeURIComponent(`¡Hola! Soy ${nombre}. ${asistencia} a los XV de Dafne Loreley.`);
+}
+function deseo(){
+  const mensaje=$('msj').value.trim(),nombre=$('autor').value.trim();
+  if(!mensaje||!nombre)return alert('Escribe tu mensaje y tu nombre');
+  if(URL_SCRIPT)enviar({tipo:'deseo',mensaje,nombre}).catch(()=>{});
+  for(let i=0;i<30;i++)chispa();
+  location.href='https://wa.me/524921342031?text='+encodeURIComponent(`Un deseo para Dafne Loreley:\n“${mensaje}”\nDe: ${nombre}`);
+}
+</script>
+</body>
+</html>
