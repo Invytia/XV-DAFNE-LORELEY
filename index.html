@@ -52,7 +52,7 @@ h1{font-size:clamp(3.6rem,17vw,7rem);background:linear-gradient(100deg,#fff 35%,
 .btn.claro{background:transparent;color:var(--vino)}
 .lugar{max-width:520px;margin:0 auto;background:#fff;color:var(--hondo);padding:30px 18px;border-radius:200px 200px 14px 14px;outline:1px solid var(--plata);outline-offset:7px}
 .lugar h2{margin-top:35px}
-iframe{width:100%;height:250px;border:0;margin:16px 0 8px;border-radius:10px}
+.lugar img{display:block;width:100%;height:auto;margin:16px 0 8px;border-radius:10px}
 .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:10px 11vw 20px;scrollbar-width:none}
 .galeria img{flex:0 0 min(78vw,300px);height:410px;object-fit:cover;scroll-snap-align:center;border-radius:150px 150px 12px 12px;border:5px solid #fff;outline:1px solid var(--plata)}
 input,select{display:block;width:100%;max-width:360px;margin:0 auto 12px;padding:14px;border:1px solid var(--palo);border-radius:12px;font:inherit;background:#fff;color:var(--hondo)}
@@ -95,7 +95,7 @@ h2{text-shadow:0 0 14px #d9a7a9aa;animation:resplandor 2.4s ease-in-out infinite
 <button id="musica" class="btn" onclick="musica()">Pausar música</button>
 
 <main>
-<section class="hero"><img src="assets/1.jpg" alt="Dafne Loreley">
+<section class="hero"><img src="assets/21.jpg" alt="Dafne Loreley">
   <div><p class="script" style="font-size:2.4rem">Mis XV Años</p><h1>Dafne Loreley</h1><p>Sábado 30 de enero de 2027</p></div>
 </section>
 
@@ -103,6 +103,8 @@ h2{text-shadow:0 0 14px #d9a7a9aa;animation:resplandor 2.4s ease-in-out infinite
   <p style="font-size:1.45rem"><em>“Mi cuento de hadas comienza esta noche.<br>¡Gracias por ser parte de mi historia!”</em></p>
   <p style="margin-top:34px">Con la bendición de mi madre</p>
   <p class="script" style="font-size:2.5rem;color:var(--vino)">Brenda Patricia Martínez Frausto</p>
+  <p style="margin-top:28px">Y mis abuelos</p>
+  <p class="script" style="font-size:2.5rem;color:var(--vino)">Juan Fausto Martínez Ceballos<br>y<br>Patricia Frausto López</p>
 </div></section>
 
 <section class="dark"><h2 class="ver">Faltan</h2>
@@ -119,12 +121,12 @@ h2{text-shadow:0 0 14px #d9a7a9aa;animation:resplandor 2.4s ease-in-out infinite
 <section class="alt">
   <div class="lugar ver izq">
     <h2>Ceremonia religiosa</h2><p><b>7:00 p.m.</b><br>Parroquia San Juan Pablo II<br>Torreón, Coahuila</p>
-    <iframe loading="lazy" title="Mapa de la parroquia" src="https://www.google.com/maps?q=Parroquia+de+San+Juan+Pablo+II,+Joyas+del+Oriente,+27087+Torreon,+Coahuila&output=embed"></iframe>
+    <img src="assets/ceremonia.jpg" alt="Parroquia San Juan Pablo II" loading="lazy">
     <a class="btn" target="_blank" href="https://maps.app.goo.gl/rbg66KxMwV2w5LiXA">Abrir en Google Maps</a>
   </div>
   <div class="lugar ver der" style="margin-top:44px">
     <h2>Recepción</h2><p><b>8:30 p.m.</b><br>Salón Hacienda El Consuelo<br>Calz. de los Arquitectos 777, Torreón</p>
-    <iframe loading="lazy" title="Mapa del salón" src="https://www.google.com/maps?q=Hacienda+El+Consuelo,+Calzada+de+los+Arquitectos+777,+27276+Torreon,+Coahuila&output=embed"></iframe>
+    <img src="assets/recepcion.jpg" alt="Salón Hacienda El Consuelo" loading="lazy">
     <a class="btn" target="_blank" href="https://maps.app.goo.gl/cykU1poxFVoPByzx9">Abrir en Google Maps</a>
   </div>
 </section>
@@ -142,7 +144,11 @@ h2{text-shadow:0 0 14px #d9a7a9aa;animation:resplandor 2.4s ease-in-out infinite
 
 <section><div class="ver"><h2>Confirma tu asistencia</h2>
   <input id="nombre" placeholder="Nombre completo" aria-label="Nombre completo">
-  <select id="asiste" aria-label="Asistencia"><option value="Sí asistiré">Sí, asistiré</option><option value="No podré asistir">No podré asistir</option></select>
+  <select id="asiste" aria-label="Asistencia" onchange="$('grupo').hidden=this.value!=='Sí asistiré'"><option value="Sí asistiré">Sí, asistiré</option><option value="No podré asistir">No podré asistir</option></select>
+  <div id="grupo">
+    <label for="personas">¿Cuántas personas asistirán?</label>
+    <select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+  </div>
   <button class="btn" onclick="confirmar()">Enviar por WhatsApp</button>
 </div></section>
 
@@ -208,8 +214,10 @@ const enviar=d=>fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringi
 function confirmar(){
   const nombre=$('nombre').value.trim(),asistencia=$('asiste').value;
   if(!nombre){$('nombre').placeholder='Escribe tu nombre para confirmar';$('nombre').focus();return}
-  if(URL_SCRIPT)enviar({tipo:'confirmacion',nombre,asistencia}).catch(()=>{});
-  location.href='https://wa.me/524921342031?text='+encodeURIComponent(`¡Hola! Soy ${nombre}. ${asistencia} a los XV de Dafne Loreley.`);
+  const va=asistencia==='Sí asistiré',personas=va?Number($('personas').value):0;
+  if(URL_SCRIPT)enviar({tipo:'confirmacion',nombre,asistencia,personas}).catch(()=>{});
+  const detalle=va?` Asistentes: ${personas}.`:'';
+  location.href='https://wa.me/524921342031?text='+encodeURIComponent(`¡Hola! Soy ${nombre}. ${asistencia} a los XV de Dafne Loreley.${detalle}`);
 }
 function deseo(){
   const mensaje=$('msj').value.trim(),nombre=$('autor').value.trim();
